@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE — Premium Shopping</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap)" rel="stylesheet" />
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css)" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOAST NOTIFICATION
+  ═══════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <!-- Logo -->
+      <a href="#" class="logo" onclick="navigateTo('home')">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">LUXE</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper" id="search-wrapper">
+        <i class="fa fa-search search-icon"></i>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search products, brands..."
+          autocomplete="off"
+        />
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle theme">
+          <i class="fa fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="icon-btn wishlist-btn" onclick="navigateTo('wishlist')" title="Wishlist">
+          <i class="fa fa-heart"></i>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+        <button class="icon-btn cart-btn" onclick="navigateTo('cart')" title="Cart">
+          <i class="fa fa-bag-shopping"></i>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="mobile-nav">
+        <a href="#" onclick="navigateTo('home'); closeMobileMenu()">Home</a>
+        <a href="#" onclick="navigateTo('products'); closeMobileMenu()">Products</a>
+        <a href="#" onclick="navigateTo('wishlist'); closeMobileMenu()">Wishlist</a>
+        <a href="#" onclick="navigateTo('cart'); closeMobileMenu()">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT (SPA Router Target)
+  ═══════════════════════════════════════════ -->
+  <main id="app" class="main-content"></main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">LUXE</span>
+        <p>Premium products, extraordinary experience.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#" onclick="navigateTo('products')">All Products</a>
+          <a href="#">New Arrivals</a>
+          <a href="#">Best Sellers</a>
+          <a href="#">Sale</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Store. Crafted with ✦ for premium experience.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       CART DRAWER
+  ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Your Cart <span id="drawer-count"></span></h3>
+      <button class="close-btn" onclick="closeCartDrawer()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-footer" id="drawer-footer"></div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script src="wishlist.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
